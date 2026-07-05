@@ -1,0 +1,25 @@
+# YOLOv8 fine-tuning config for race-car detection
+# Copy of Roboflow's data.yaml goes to configs/data.yaml (paths below assume that)
+
+model: yolov8n.pt        # start with nano for fast iteration on free Colab GPU
+data: configs/data.yaml  # Roboflow export's data.yaml (train/val/test paths + class names)
+epochs: 80
+imgsz: 640
+batch: 16
+patience: 15             # early stopping
+project: runs/detect
+name: wec_cars_v1
+
+# Augmentation (on top of Roboflow's offline augmentation)
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.5                # helps with lighting-condition robustness
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+mosaic: 1.0
+
+# Eval
+val: true
+save_json: true           # needed for COCO-style mAP breakdown later

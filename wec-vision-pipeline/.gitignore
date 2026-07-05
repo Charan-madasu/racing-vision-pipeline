@@ -1,0 +1,28 @@
+# Data (too large / not for repo — document how to get it instead)
+data/raw/*
+data/processed/*
+data/telemetry/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/telemetry/.gitkeep
+
+# Model weights (large — track via releases or Git LFS if needed)
+runs/
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Env
+.env
